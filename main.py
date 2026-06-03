@@ -60,70 +60,72 @@ def get_user_input(message):
 
 
 def main():
-    menu_flag = True
     manager = ShapeManager()
 
-    while menu_flag:
+    while True:
         main_menu()
         menu_choice = get_menu_choice()
 
         if menu_choice == 1:
-            shapes_menu()
-            shape_choice = get_shapes_choice()
+            while True:
+                shapes_menu()
+                shape_choice = get_shapes_choice()
 
-            if shape_choice == 1:
-                id = get_user_input("enter shape id: ")
-                width = get_user_input("enter rectangle width: ")
-                height = get_user_input("enter rectangle height: ")
-                shape = Rectangle(id, width, height)
-                manager.create_shape(shape)
-                print()
-                print(shape)
+                if shape_choice == 1:
+                    id = get_user_input("enter shape id: ")
+                    width = get_user_input("enter rectangle width: ")
+                    height = get_user_input("enter rectangle height: ")
+                    shape = Rectangle(id, width, height)
+                    manager.create_shape(shape)
+                    print()
+                    print(shape)
 
-            elif shape_choice == 2:
-                id = get_user_input("enter shape id: ")
-                side = get_user_input("enter square side: ")
-                shape = Square(id, side)
-                manager.create_shape(shape)
-                print()
-                print(shape)
+                elif shape_choice == 2:
+                    id = get_user_input("enter shape id: ")
+                    side = get_user_input("enter square side: ")
+                    shape = Square(id, side)
+                    manager.create_shape(shape)
+                    print()
+                    print(shape)
 
-            elif shape_choice == 3:
-                id = get_user_input("enter shape id: ")
-                base = get_user_input("enter triangle base: ")
-                height = get_user_input("enter triangle height: ")
-                side_a = get_user_input("enter triangle side a: ")
-                side_b = get_user_input("enter triangle side a: ")
-                side_c = get_user_input("enter triangle side a: ")
-                shape = Triangle(id, base, height, side_a, side_b, side_c)
-                manager.create_shape(shape)
-                print()
-                print(repr(shape))
+                elif shape_choice == 3:
+                    id = get_user_input("enter shape id: ")
+                    base = get_user_input("enter triangle base: ")
+                    height = get_user_input("enter triangle height: ")
+                    side_a = get_user_input("enter triangle side a: ")
+                    side_b = get_user_input("enter triangle side a: ")
+                    side_c = get_user_input("enter triangle side a: ")
+                    shape = Triangle(id, base, height, side_a, side_b, side_c)
+                    manager.create_shape(shape)
+                    print()
+                    print(repr(shape))
 
-            elif shape_choice == 4:
-                id = get_user_input("enter shape id: ")
-                radius = get_user_input("enter circle radius: ")
-                shape = Circle(id, radius)
-                manager.create_shape(shape)
-                print()
-                print(shape)
+                elif shape_choice == 4:
+                    id = get_user_input("enter shape id: ")
+                    radius = get_user_input("enter circle radius: ")
+                    shape = Circle(id, radius)
+                    manager.create_shape(shape)
+                    print()
+                    print(shape)
 
-            elif shape_choice == 5:
-                id = get_user_input("enter shape id: ")
-                side = get_user_input("enter hexagon side: ")
-                shape = Hexagon(id, side)
-                manager.create_shape(shape)
-                print()
-                print(shape)
+                elif shape_choice == 5:
+                    id = get_user_input("enter shape id: ")
+                    side = get_user_input("enter hexagon side: ")
+                    shape = Hexagon(id, side)
+                    manager.create_shape(shape)
+                    print()
+                    print(shape)
 
-            elif shape_choice == 0:
-                manager.save_to_json()
-                menu_flag = False
+                elif shape_choice == 0:
+                    manager.save_to_json()
+                    break
 
         elif menu_choice == 2:
-            print("\n--- All Shapes ---")
+            print(
+                "\n----------------------------- All Shapes ----------------------------"
+            )
             manager.get_all_shapes()
-            print("------------------\n")
+            print()
 
         elif menu_choice == 3:
             id = get_user_input("enter shape id: ")
@@ -135,10 +137,8 @@ def main():
 
         elif menu_choice == 5:
             print("Goodbye!")
-            menu_flag = False
+            break
 
 
 if __name__ == "__main__":
     main()
-
-# https://github.com/avi-rapaport/shape-crud.git

@@ -1,0 +1,10 @@
+[
+    {
+        "id": 5,
+        "type": "Rectangle",
+        "width": 3,
+        "height": 2,
+        "area": 6,
+        "perimeter": 10
+    }
+]

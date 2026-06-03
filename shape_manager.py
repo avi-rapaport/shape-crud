@@ -15,44 +15,34 @@ class ShapeManager:
         self.shapes.append(shape)
         self.save_to_json()
 
+    def format_to_object(self, object):
+        obj_copy = object.copy()
+        shape_type = obj_copy.pop("type", None)
+
+        if shape_type == "Rectangle":
+            return Rectangle(**obj_copy)
+        elif shape_type == "Square":
+            return Square(**obj_copy)
+        elif shape_type == "Triangle":
+            return Triangle(**obj_copy)
+        elif shape_type == "Circle":
+            return Circle(**obj_copy)
+        elif shape_type == "Hexagon":
+            return Hexagon(**obj_copy)
+        return None
+
     def load_from_json(self):
         with open("shapes.json", "r") as file:
             data = json.load(file)
-
-        for object in data:
-            object.pop("area", None)
-            object.pop("perimeter", None)
-
-            if object["type"] == "Rectangle":
-                object.pop("type")
-                shape = Rectangle(**object)
-                self.create_shape(shape)
-
-            elif object["type"] == "Square":
-                object.pop("type")
-                shape = Square(**object)
-                self.create_shape(shape)
-
-            elif object["type"] == "Triangle":
-                object.pop("type")
-                shape = Triangle(**object)
-                self.create_shape(shape)
-
-            elif object["type"] == "Circle":
-                object.pop("type")
-                shape = Circle(**object)
-                self.create_shape(shape)
-
-            elif object["type"] == "Hexagon":
-                object.pop("type")
-                shape = Hexagon(**object)
-                self.create_shape(shape)
+            for object in data:
+                object.pop("area", None)
+                object.pop("perimeter", None)
+                shape = self.format_to_object(object)
+                if shape:
+                    self.shapes.append(shape)
 
     def get_all_shapes(self):
-        with open("shapes.json", "r") as file:
-            data = json.load(file)
-        for shape in data:
-            print(shape)
+        return self.shapes
 
     def update_shape(self, shape_id):
         for object in self.shapes:

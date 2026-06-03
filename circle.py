@@ -4,6 +4,7 @@ from shape import Shape
 
 class Circle(Shape):
     def __init__(self, id, radius):
+        Shape.validate_values(id, radius)
         super().__init__(id, "Circle")
         self.radius = radius
 

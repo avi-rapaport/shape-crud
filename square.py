@@ -3,6 +3,7 @@ from shape import Shape
 
 class Square(Shape):
     def __init__(self, id, side):
+        Shape.validate_values(id, side)
         super().__init__(id, "Square")
         self.side = side
 

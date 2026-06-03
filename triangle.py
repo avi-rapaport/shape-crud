@@ -3,6 +3,7 @@ from shape import Shape
 
 class Triangle(Shape):
     def __init__(self, id, base, height, side_a, side_b, side_c):
+        Shape.validate_values(id, base, height, side_a, side_b, side_c)
         super().__init__(id, "Triangle")
         self.base = base
         self.height = height

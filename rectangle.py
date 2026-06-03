@@ -3,6 +3,7 @@ from shape import Shape
 
 class Rectangle(Shape):
     def __init__(self, id, width, height):
+        Shape.validate_values(id, width, height)
         super().__init__(id, type="Rectangle")
         self.width = width
         self.height = height

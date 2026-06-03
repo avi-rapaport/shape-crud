@@ -3,8 +3,15 @@ class Shape:
         self.id = id
         self.type = type
 
-    def base_input_updates(self):
+    @staticmethod
+    def validate_values(*args):
+        for value in args:
+            if not isinstance(value, (int, float)):
+                raise TypeError("Value must be an integer or float")
+            if value <= 0:
+                raise ValueError("Value must be greater than 0")
 
+    def base_input_updates(self):
         data = {}
         id_input = input("enter new id: ")
         if id_input:

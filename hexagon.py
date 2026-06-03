@@ -4,6 +4,7 @@ from shape import Shape
 
 class Hexagon(Shape):
     def __init__(self, id, side):
+        Shape.validate_values(id, side)
         super().__init__(id, "Hexagon")
         self.side = side
 
